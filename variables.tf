@@ -24,6 +24,21 @@ EOT
       update = optional(string)
     }))
   }))
-  # Note: 4 additional provider-side validators are enforced at apply time but not mirrored as validation{} blocks here (bespoke or non-mechanically-translatable).
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_desktop_scaling_plan_host_pool_associations : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.scaling_plan_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
+  validation {
+    condition = alltrue([
+      for k, v in var.virtual_desktop_scaling_plan_host_pool_associations : (
+        can(regex("^(/[^/]+/[^/]+)+$", v.host_pool_id))
+      )
+    ])
+    error_message = "must be a valid Azure resource ID"
+  }
 }
 
